@@ -1,0 +1,26 @@
+# Kernel build artifacts
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.o
+*.order
+*.symvers
+*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+
+# VS Code compile/run output
+output/
+src/output/
+
+# Userspace binaries and crash dumps
+/session2/clone_demo/clone_demo
+core
+core.*
+
+# Editor/OS junk
+.vscode/
+*.swp
+.DS_Store
