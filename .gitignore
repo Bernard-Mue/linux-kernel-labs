@@ -24,3 +24,5 @@ core.*
 .vscode/
 *.swp
 .DS_Store
+/session3/sched_demo/sched_demo
+/session4/syscall_abi_demo/syscall_abi_demo
