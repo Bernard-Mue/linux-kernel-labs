@@ -1,5 +1,5 @@
 # Root Makefile for linux-kernel-labs
-# Builds all kernel modules and userspace demos across Sessions 1-4
+# Builds all kernel modules and userspace demos across Sessions 1-6
 
 KDIR ?= /lib/modules/$(shell uname -r)/build
 
@@ -15,12 +15,17 @@ MODULE_DIRS := \
 	session4/list_lab \
 	session4/kfifo_idr_lab \
 	session4/rbtree_lab \
-	session4/safe_copy_lab
+	session4/safe_copy_lab \
+	session5/ctx_inspect \
+	session5/bh_lab \
+	session6/spinlock_lab \
+	session6/rcu_lab
 
 USER_DIRS := \
 	session2/clone_demo \
 	session3/sched_demo \
-	session4/syscall_abi_demo
+	session4/syscall_abi_demo \
+	session6/irq_view
 
 all:
 	@for d in $(MODULE_DIRS); do \

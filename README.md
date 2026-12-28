@@ -1,8 +1,8 @@
-# Linux Kernel Development Labs (Sessions 1–4)
+# Linux Kernel Development Labs (Sessions 1–6)
 
 Hands-on Linux kernel modules and userspace labs covering kernel foundations,
-build model, process management, CFS scheduling, system call ABI, and kernel
-data structures (`list_head`, `kfifo`, `idr`, rbtree).
+build model, process management, CFS scheduling, system call ABI, kernel data
+structures, interrupts/bottom halves, and kernel synchronization.
 
 ## Structure
 
@@ -25,6 +25,13 @@ data structures (`list_head`, `kfifo`, `idr`, rbtree).
   - `rbtree_lab/` — custom rbtree comparison walk + `rb_insert_color`/`rb_erase`
   - `safe_copy_lab/` — `/proc/safe_copy_lab` using `copy_from_user`
   - `syscall_abi_demo/` — raw `syscall()`, `errno`, `ENOSYS`
+- `session5/` — Interrupts & bottom halves (Chapters 7–8)
+  - `ctx_inspect/` — `/proc/ctx_inspect` (`in_interrupt()`, `in_hardirq()`, `in_softirq()`, `in_atomic()`, `preempt_count()`, `irqs_disabled()`)
+  - `bh_lab/` — tasklet vs workqueue execution context demo (`msleep()` in process-context workqueue)
+- `session6/` — Kernel synchronization (Chapters 9–10)
+  - `spinlock_lab/` — racy `counter++` vs `spin_lock_irqsave()` vs `atomic64_inc()` (400000 expected)
+  - `rcu_lab/` — RCU pointer swap with `rcu_assign_pointer()` + `synchronize_rcu()` + reader `rcu_read_lock()`
+  - `irq_view/` — userspace `/proc/interrupts` & `/proc/softirqs` parser
 
 ## Build
 

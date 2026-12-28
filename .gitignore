@@ -26,3 +26,4 @@ core.*
 .DS_Store
 /session3/sched_demo/sched_demo
 /session4/syscall_abi_demo/syscall_abi_demo
+/session6/irq_view/irq_view
