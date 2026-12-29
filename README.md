@@ -1,8 +1,9 @@
-# Linux Kernel Development Labs (Sessions 1–6)
+# Linux Kernel Development Labs (Sessions 1–8)
 
 Hands-on Linux kernel modules and userspace labs covering kernel foundations,
 build model, process management, CFS scheduling, system call ABI, kernel data
-structures, interrupts/bottom halves, and kernel synchronization.
+structures, interrupts/bottom halves, synchronization, timekeeping/memory
+management, and the Virtual Filesystem.
 
 ## Structure
 
@@ -32,6 +33,17 @@ structures, interrupts/bottom halves, and kernel synchronization.
   - `spinlock_lab/` — racy `counter++` vs `spin_lock_irqsave()` vs `atomic64_inc()` (400000 expected)
   - `rcu_lab/` — RCU pointer swap with `rcu_assign_pointer()` + `synchronize_rcu()` + reader `rcu_read_lock()`
   - `irq_view/` — userspace `/proc/interrupts` & `/proc/softirqs` parser
+- `session7/` — Timers & memory management (Chapters 11–12)
+  - `timer_lab/` — `timer_setup()` + `mod_timer()` re-arm + `timer_delete_sync()` cleanup
+  - `gfp_lab/` — `/proc/gfp_lab` (`GFP_KERNEL`, `GFP_ATOMIC`, `get_zeroed_page`, `schedule_timeout`)
+  - `slab_lab/` — `/proc/slab_lab` custom `kmem_cache` alloc/free stats
+  - `time_mem_lab/` — `/proc/time_mem_lab` combined `jiffies`, timer, `kzalloc`, `get_zeroed_page`, `sizeof(struct page)`
+  - `sysinfo_view/` — userspace `/proc/uptime`, `/proc/meminfo`, `/proc/slabinfo`, `sysconf(_SC_CLK_TCK)`
+- `session8/` — Virtual Filesystem (Chapters 13–14)
+  - `vfs_inspect/` — `/proc/vfs_inspect` (`kern_path()`, dentry/inode/superblock fields, `path_put()`)
+  - `char_lab/` — `/dev/char_lab` misc char device with custom `file_operations` (`open`/`read`/`write`/`release`/`llseek`)
+  - `vfs_dump/` — userspace `stat()`/`statfs()` tool
+  - `vfs_walk/` — writable `/proc/vfs_walk` dentry parent-chain walker
 
 ## Build
 

@@ -27,3 +27,5 @@ core.*
 /session3/sched_demo/sched_demo
 /session4/syscall_abi_demo/syscall_abi_demo
 /session6/irq_view/irq_view
+/session7/sysinfo_view/sysinfo_view
+/session8/vfs_dump/vfs_dump
