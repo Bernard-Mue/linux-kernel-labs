@@ -1,0 +1,1 @@
+64624 openat(AT_FDCWD, "/home/lein/probe.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 3

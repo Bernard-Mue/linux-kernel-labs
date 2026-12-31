@@ -149,3 +149,8 @@ Session 4 (ABI)               -> Session 8 (VFS)
 - open() does not read data; page cache is exercised on read/write/mmap fault (Session 9).
 - ftrace option is options/funcgraph-irqs (not nofuncgraph-irq).
 - Static/inlined helpers may show as .isra.0 clones or be absent.
+
+## Published write-up (Public Gist)
+
+- Full traced report: https://gist.github.com/Bernard-Mue/ca01a1e585d95a9301a19b45eabef8c3
+- Trimmed evidence committed in this folder: `openat.strace.excerpt`, `function_graph.trimmed.txt`

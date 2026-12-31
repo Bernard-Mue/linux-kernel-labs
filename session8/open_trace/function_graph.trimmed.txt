@@ -1,0 +1,213 @@
+# tracer: function_graph
+#
+# CPU  DURATION                  FUNCTION CALLS
+# |     |   |                     |   |   |   |
+ 0)               |  finish_task_switch.isra.0() {
+ 0)               |    raw_spin_rq_unlock() {
+ 0)   0.922 us    |      _raw_spin_unlock();
+ 0)   2.566 us    |    }
+ 0)   8.340 us    |  }
+ 0)               |  do_sys_openat2() {
+ 0)               |    getname_flags() {
+ 0)               |      do_getname() {
+ 0)   1.914 us    |        kmem_cache_alloc_noprof();
+ 0)               |        __check_object_size() {
+ 0)   0.546 us    |          check_stack_object();
+ 0)   0.541 us    |          is_vmalloc_addr();
+ 0)   1.804 us    |          __virt_addr_valid();
+ 0)   0.807 us    |          __check_heap_object();
+ 0)   8.144 us    |        }
+ 0) + 12.839 us   |      }
+ 0) + 14.193 us   |    }
+ 0)               |    get_unused_fd_flags() {
+ 0)               |      alloc_fd() {
+ 0)   0.892 us    |        _raw_spin_lock();
+ 0)   1.198 us    |        find_next_fd();
+ 0)   0.486 us    |        _raw_spin_unlock();
+ 0)   5.663 us    |      }
+ 0)   7.352 us    |    }
+ 0)               |    do_file_open() {
+ 0)               |      path_openat() {
+ 0)               |        alloc_empty_file() {
+ 0)               |          kmem_cache_alloc_noprof() {
+ 0)               |            __memcg_slab_post_alloc_hook() {
+ 0)               |              obj_cgroup_charge_account() {
+ 0)               |                obj_cgroup_charge_pages() {
+ 0)   0.487 us    |                  __rcu_read_lock();
+ 0)   0.481 us    |                  __rcu_read_lock();
+ 0)   0.517 us    |                  __rcu_read_unlock();
+ 0)   0.511 us    |                  __rcu_read_unlock();
+ 0)               |                  try_charge_memcg() {
+ 0)               |                    page_counter_try_charge() {
+ 0)   0.547 us    |                      propagate_protected_usage();
+ 0)   0.492 us    |                      propagate_protected_usage();
+ 0)   0.481 us    |                      propagate_protected_usage();
+ 0)   0.491 us    |                      propagate_protected_usage();
+ 0)   0.471 us    |                      propagate_protected_usage();
+ 0)   0.527 us    |                      propagate_protected_usage();
+ 0) + 10.669 us   |                    }
+ 0)               |                    refill_stock() {
+ 0)               |                      drain_stock() {
+ 0)               |                        page_counter_uncharge() {
+ 0)   0.515 us    |                          propagate_protected_usage();
+ 0)   0.481 us    |                          propagate_protected_usage();
+ 0)   0.486 us    |                          propagate_protected_usage();
+ 0)   0.481 us    |                          propagate_protected_usage();
+ 0)   0.491 us    |                          propagate_protected_usage();
+ 0)   0.636 us    |                          propagate_protected_usage();
+ 0)   7.717 us    |                        }
+ 0)   0.491 us    |                        __rcu_read_lock();
+ 0)   0.476 us    |                        __rcu_read_unlock();
+ 0) + 11.447 us   |                      }
+ 0)   0.486 us    |                      __rcu_read_lock();
+ 0)   0.466 us    |                      __rcu_read_unlock();
+ 0) + 15.245 us   |                    }
+ 0) + 31.373 us   |                  }
+ 0)               |                  mod_memcg_state() {
+ 0)   1.063 us    |                    __css_rstat_updated();
+ 0)   3.834 us    |                  }
+ 0)   0.506 us    |                  __rcu_read_lock();
+ 0)   0.471 us    |                  __rcu_read_unlock();
+ 0) + 45.014 us   |                }
+ 0)               |                refill_obj_stock() {
+ 0)               |                  drain_obj_stock() {
+ 0)   0.486 us    |                    __rcu_read_lock();
+ 0)               |                    mod_memcg_lruvec_state() {
+ 0)   0.837 us    |                      __css_rstat_updated();
+ 0)   4.089 us    |                    }
+ 0)   0.536 us    |                    __rcu_read_unlock();
+ 0)   0.496 us    |                    __rcu_read_lock();
+ 0)   0.471 us    |                    __rcu_read_unlock();
+ 0) + 10.745 us   |                  }
+ 0)   0.481 us    |                  __rcu_read_lock();
+ 0)   0.476 us    |                  __rcu_read_unlock();
+ 0)   0.536 us    |                  __account_obj_stock();
+ 0)               |                  obj_cgroup_uncharge_pages() {
+ 0)   0.486 us    |                    __rcu_read_lock();
+ 0)   0.485 us    |                    __rcu_read_lock();
+ 0)   0.531 us    |                    __rcu_read_unlock();
+ 0)   0.521 us    |                    __rcu_read_unlock();
+ 0)               |                    mod_memcg_state() {
+ 0)   0.531 us    |                      __css_rstat_updated();
+ 0)   1.694 us    |                    }
+ 0)   0.641 us    |                    refill_stock();
+ 0)   0.486 us    |                    __rcu_read_lock();
+ 0)   0.476 us    |                    __rcu_read_unlock();
+ 0) + 10.935 us   |                  }
+ 0) + 27.258 us   |                }
+ 0) + 74.542 us   |              }
+ 0)   0.511 us    |              __rcu_read_lock();
+ 0)   0.496 us    |              __rcu_read_unlock();
+ 0) + 79.017 us   |            }
+ 0) + 80.887 us   |          }
+ 0)               |          init_file() {
+ 0)               |            security_file_alloc() {
+ 0)   1.499 us    |              kmem_cache_alloc_noprof();
+ 0)   0.702 us    |              hook_file_alloc_security();
+ 0)   1.143 us    |              apparmor_file_alloc_security();
+ 0)   0.491 us    |              bpf_lsm_file_alloc_security();
+ 0)   9.923 us    |            }
+ 0)   0.532 us    |            mutex_init_generic();
+ 0) + 12.940 us   |          }
+ 0) + 96.157 us   |        }
+ 0)               |        path_init() {
+ 0)   0.717 us    |          __rcu_read_lock();
+ 0)               |          nd_jump_root() {
+ 0)   0.906 us    |            set_root();
+ 0)   2.461 us    |          }
+ 0)   5.543 us    |        }
+ 0)               |        link_path_walk() {
+ 0)               |          security_inode_permission() {
+ 0)   0.532 us    |            bpf_lsm_inode_permission();
+ 0)   1.890 us    |          }
+ 0)               |          lookup_fast() {
+ 0)   0.967 us    |            __d_lookup_rcu();
+ 0)   2.490 us    |          }
+ 0)               |          step_into_slowpath() {
+ 0)   0.821 us    |            __lookup_mnt();
+ 0)   2.621 us    |          }
+ 0)               |          security_inode_permission() {
+ 0)   0.481 us    |            bpf_lsm_inode_permission();
+ 0)   1.579 us    |          }
+ 0)               |          lookup_fast() {
+ 0)   0.852 us    |            __d_lookup_rcu();
+ 0)   1.949 us    |          }
+ 0)               |          inode_permission() {
+ 0)               |            generic_permission() {
+ 0)   0.516 us    |              make_vfsuid();
+ 0)   0.481 us    |              get_cached_acl_rcu();
+ 0)   0.516 us    |              make_vfsgid();
+ 0)               |              vfsgid_in_group_p() {
+ 0)   0.878 us    |                in_group_p();
+ 0)   2.270 us    |              }
+ 0)               |              capable_wrt_inode_uidgid() {
+ 0)               |                security_capable() {
+ 0)   1.333 us    |                  cap_capable();
+ 0)   0.552 us    |                  apparmor_capable();
+ 0)   0.496 us    |                  bpf_lsm_capable();
+ 0)   5.397 us    |                }
+ 0)               |                privileged_wrt_inode_uidgid() {
+ 0)   0.496 us    |                  make_vfsuid();
+ 0)               |                  from_kuid() {
+ 0)   0.671 us    |                    map_id_range_up();
+ 0)   1.884 us    |                  }
+ 0)   0.496 us    |                  make_vfsgid();
+ 0)               |                  from_kgid() {
+ 0)   1.343 us    |                    map_id_range_up();
+ 0)   2.446 us    |                  }
+ 0)   8.354 us    |                }
+ 0) + 15.826 us   |              }
+ 0) + 24.722 us   |            }
+ 0)               |            security_inode_permission() {
+ 0)   0.552 us    |              bpf_lsm_inode_permission();
+ 0)   1.669 us    |            }
+ 0) + 28.681 us   |          }
+ 0)   0.481 us    |          make_vfsuid();
+ 0) + 46.998 us   |        }
+ 0)               |        open_last_lookups() {
+ 0)               |          lookup_fast() {
+ 0)   0.842 us    |            __d_lookup_rcu();
+ 0)   1.929 us    |          }
+ 0)               |          try_to_unlazy() {
+ 0)               |            __legitimize_path() {
+ 0)   0.887 us    |              __legitimize_mnt();
+ 0)   2.175 us    |            }
+ 0)               |            __legitimize_path() {
+ 0)   0.496 us    |              __legitimize_mnt();
+ 0)   1.619 us    |            }
+ 0)   0.482 us    |            __rcu_read_unlock();
+ 0)   6.801 us    |          }
+ 0)               |          mnt_want_write() {
+ 0)   0.771 us    |            mnt_get_write_access();
+ 0)   2.271 us    |          }
+ 0)   0.646 us    |          down_write();
+ 0)               |          lookup_open.isra.0() {
+ 0)               |            d_lookup() {
+ 0)               |              __d_lookup() {
+ 0)   0.466 us    |                __rcu_read_lock();
+ 0)   0.496 us    |                _raw_spin_lock();
+ 0)   0.636 us    |                d_same_name();
+ 0)   0.506 us    |                _raw_spin_unlock();
+ 0)   0.496 us    |                __rcu_read_unlock();
+ 0)   6.575 us    |              }
+ 0)   7.738 us    |            }
+ 0)   0.542 us    |            mode_strip_sgid();
+ 0)               |            may_o_create() {
+ 0)               |              security_path_mknod() {
+ 0)               |                hook_path_mknod() {
+ 0)   0.552 us    |                  current_check_access_path();
+ 0)   1.829 us    |                }
+ 0)               |                apparmor_path_mknod() {
+10: 0)               |  do_sys_openat2() {
+11: 0)               |    getname_flags() {
+22: 0)               |    get_unused_fd_flags() {
+23: 0)               |      alloc_fd() {
+29: 0)               |    do_file_open() {
+30: 0)               |      path_openat() {
+31: 0)               |        alloc_empty_file() {
+119: 0)               |        link_path_walk() {
+184: 0)               |          lookup_open.isra.0() {
+1706: 0)               |          vfs_open() {
+1707: 0)               |            do_dentry_open() {
+1742: 0)               |              ext4_file_open() {
+1812: 0)   0.642 us    |    fd_install();
