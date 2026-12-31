@@ -1,4 +1,4 @@
-# Session 9 — Process Address Space & Page Cache (Chapters 15–16)
+# Session 9 — Process Address Space & Page Cache 
 
 Hands-on labs covering `mm_struct`, `vm_area_struct` (VMAs), page tables,
 `address_space`, the page cache, writeback, `mmap()`/`munmap()`, and the
