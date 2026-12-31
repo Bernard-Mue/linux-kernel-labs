@@ -1,4 +1,4 @@
-# Linux Kernel Development Labs (Sessions 1–8)
+# Linux Kernel Development Labs (Sessions 1–9)
 
 Hands-on Linux kernel modules and userspace labs covering kernel foundations,
 build model, process management, CFS scheduling, system call ABI, kernel data
@@ -44,6 +44,12 @@ management, and the Virtual Filesystem.
   - `char_lab/` — `/dev/char_lab` misc char device with custom `file_operations` (`open`/`read`/`write`/`release`/`llseek`)
   - `vfs_dump/` — userspace `stat()`/`statfs()` tool
   - `vfs_walk/` — writable `/proc/vfs_walk` dentry parent-chain walker
+
+- `session9/` — Process address space & page cache (Chapters 15–16)
+  - `vma_inspect/` — read-only `/proc/vma_inspect` (`mm_struct` fields, VMA iterator, `VM_*` flag decode, `mmap_read_lock()`)
+  - `mmap_lab/` — userspace `mmap()` / `MAP_PRIVATE` COW / `mincore()` / anonymous pages
+  - `pagecache_lab/` — cold vs warm page-cache reads, `drop_caches`, `fadvise(WILLNEED)`, `/proc/meminfo`
+  - `page_cache_lab/` — kernel module `/proc/page_cache_lab` (`address_space`, `nrpages`, `find_get_page()`/`put_page()`)
 
 ## Build
 
