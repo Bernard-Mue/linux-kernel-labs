@@ -1,33 +1,40 @@
-# Session 8 — The Virtual Filesystem and Block I/O Layer
+# The openat() path: Python → glibc → ext4, traced with ftrace
 
-Hands-on labs covering the VFS abstraction, superblock/inode/dentry/file
-objects, custom `file_operations` via a misc char device, userspace `stat`/
-`statfs`, and dentry parent-chain walking.
+## 1. TL;DR
 
-## Labs
+On x86_64 Linux (`7.0.0-48-generic`, `/dev/sda2` ext4 `rw,relatime`), one Python call `open("/home/lein/probe.txt", "w")` crosses from ring 3 to ring 0 via `openat` (`__NR_openat`). `strace` catches 35 `openat` calls during Python startup and isolates the ground-truth syscall:
 
-- `vfs_inspect/` — Read-only `/proc/vfs_inspect` (path configurable via
-  `path=` module parameter): uses `kern_path()` + `path_put()` to report
-  dentry name/parent, inode number/mode/size/uid/gid/nlink, superblock id/
-  blocksize/magic, and presence of `i_op`/`i_fop`. Negative paths return
-  `-ENOENT`.
-- `char_lab/` — Misc character device `/dev/char_lab` (mode `0666`) with custom
-  `file_operations` (`open`, `read`, `write`, `release`, `llseek`) over a 4KB
-  in-memory buffer. Demonstrates `copy_from_user`/`copy_to_user`, `f_pos`
-  handling, and `llseek` via `dd skip=`.
-- `vfs_dump/` — Userspace C tool calling `stat()` and `statfs()` on a path,
-  printing inode metadata and filesystem info (`f_type`, `f_bsize`, `f_blocks`,
-  `f_bfree`, `f_files`, `f_ffree`, `f_namelen`), matching kernel `vfs_inspect`
-  data and `ls -i`/`stat`/`df -T`/`findmnt`.
-- `vfs_walk/` — Writable `/proc/vfs_walk` (root-only writes via `sudo tee`):
-  accepts a path, resolves via `kern_path()`, walks `d_parent` chain up to 32
-  levels printing each dentry name and inode validity, then releases with
-  `path_put()`. Non-existent paths return `-2`.
+    openat(AT_FDCWD, "/home/lein/probe.txt", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 3
 
-## Build
+Restricting `ftrace` `function_graph` to the probe PID yields the exact 1,816-line kernel subtree rooted at `do_sys_openat2`: pathname copied via `getname_flags()`, fd reserved under a raw spinlock in `alloc_fd()`, `struct file` allocated from the `filp` slab with cgroup-v2 memcg accounting (`alloc_empty_file()` → `kmem_cache_alloc_noprof()`), path resolved by `link_path_walk()` and `lookup_open.isra.0()`, opened through `vfs_open()` → `do_dentry_open()` → `ext4_file_open()`, and installed by `fd_install()` before returning fd `3` in `rax`.
 
-```bash
-make -C session8/vfs_inspect
-make -C session8/char_lab
-make -C session8/vfs_dump
-make -C session8/vfs_walk
+## 2. Ring-0 crossing diagram
+
+```text
+User Space (Ring 3)                               Kernel Space (Ring 0)
+───────────────────                               ─────────────────────
+Python: open("/home/lein/probe.txt", "w")
+  └─► glibc: openat(AT_FDCWD, path, O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666)
+        └─► syscall instruction (__NR_openat = 257)
+              │  CPU loads RIP from MSR_LSTAR
+              ▼
+                    entry_SYSCALL_64 (arch/x86/entry/entry_64.S)
+                      ├─► do_syscall_64()
+                      └─► sys_call_table[__NR_openat] → __x64_sys_openat
+                            └─► do_sys_openat2()
+                                  ├─► getname_flags()              [copy_from_user path]
+                                  ├─► get_unused_fd_flags()
+                                  │     └─► alloc_fd()             [_raw_spin_lock + find_next_fd]
+                                  ├─► do_file_open()
+                                  │     └─► path_openat()
+                                  │           ├─► alloc_empty_file()
+                                  │           │     └─► kmem_cache_alloc_noprof() → memcg charging
+                                  │           ├─► link_path_walk()
+                                  │           ├─► lookup_open.isra.0()
+                                  │           └─► vfs_open() → do_dentry_open()
+                                  │                             └─► ext4_file_open()
+                                  └─► fd_install()                 [struct file* → current->files]
+              ▲
+              │  sysretq (rax = 3)
+  ◄───────────┘
+Python receives fd 3
