@@ -29,3 +29,17 @@ core.*
 /session6/irq_view/irq_view
 /session7/sysinfo_view/sysinfo_view
 /session8/vfs_dump/vfs_dump
+# Session 9 & 10 compiled userspace binaries
+session9/mmap_lab/mmap_lab
+session9/pagecache_lab/fadvise_prewarm
+
+# Kernel module build artifacts
+*.ko
+*.o
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
