@@ -1,4 +1,4 @@
-# Session 10 — Devices, Modules, Debugging, Portability & Community (Chapters 17–20)
+# Session 10 — Devices, Modules, Debugging, Portability & Community 
 
 Hands-on labs covering the three device types, module lifecycle, in-tree vs
 out-of-tree builds, `insmod`/`rmmod`/`modprobe`, module parameters,
