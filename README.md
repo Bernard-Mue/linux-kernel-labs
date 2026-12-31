@@ -1,4 +1,4 @@
-# Linux Kernel Development Labs (Sessions 1–9)
+# Linux Kernel Development Labs (Sessions 1–10)
 
 Hands-on Linux kernel modules and userspace labs covering kernel foundations,
 build model, process management, CFS scheduling, system call ABI, kernel data
@@ -50,6 +50,12 @@ management, and the Virtual Filesystem.
   - `mmap_lab/` — userspace `mmap()` / `MAP_PRIVATE` COW / `mincore()` / anonymous pages
   - `pagecache_lab/` — cold vs warm page-cache reads, `drop_caches`, `fadvise(WILLNEED)`, `/proc/meminfo`
   - `page_cache_lab/` — kernel module `/proc/page_cache_lab` (`address_space`, `nrpages`, `find_get_page()`/`put_page()`)
+
+- `session10/` — Devices, modules, debugging, portability & community (Chapters 17–20)
+  - `hello_module/` — minimal module (`module_init`/`module_exit`, `MODULE_LICENSE`, `printk`)
+  - `params_lab/` — `module_param` variants (bool/int/charp/string/array/named) + sysfs `/sys/module/params_lab/parameters/`
+  - `export_lab/` — two modules: `provider` (`EXPORT_SYMBOL_GPL`) and `consumer` (cross-module call)
+  - `device_model_lab/` — `kobject`/`sysfs` hierarchy, `kobj_attribute`, `sysfs_emit()`, `sysfs_create_group()`/`remove_group()`
 
 ## Build
 
