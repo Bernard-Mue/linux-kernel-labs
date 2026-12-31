@@ -43,3 +43,7 @@ session9/pagecache_lab/fadvise_prewarm
 Module.symvers
 modules.order
 .tmp_versions/
+
+# Session 8 open_trace generated files
+session8/open_trace/openat.strace
+session8/open_trace/function_graph.txt

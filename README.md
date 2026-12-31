@@ -44,6 +44,7 @@ management, and the Virtual Filesystem.
   - `char_lab/` — `/dev/char_lab` misc char device with custom `file_operations` (`open`/`read`/`write`/`release`/`llseek`)
   - `vfs_dump/` — userspace `stat()`/`statfs()` tool
   - `vfs_walk/` — writable `/proc/vfs_walk` dentry parent-chain walker
+  - `open_trace/` — traced Python `openat`: strace + ftrace `function_graph` (`do_sys_openat2 -> do_file_open -> path_openat -> link_path_walk -> vfs_open -> ext4_file_open -> fd_install`)
 
 - `session9/` — Process address space & page cache (Chapters 15–16)
   - `vma_inspect/` — read-only `/proc/vma_inspect` (`mm_struct` fields, VMA iterator, `VM_*` flag decode, `mmap_read_lock()`)
